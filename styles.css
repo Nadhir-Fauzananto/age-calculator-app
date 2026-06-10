@@ -1,0 +1,271 @@
+/* reset css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --grey-100: 0, 0%, 94%;
+    --grey-200: 0, 0%, 86%;
+    --grey-500: 0, 0%, 44%;
+    --black: 0, 0%, 0%;
+    --blue: 258, 76%, 58%;
+    --red: 0, 100%, 67%;
+
+    --font-200: 0.5rem;
+    --font-300: 0.75rem;
+    --font-400: 1rem;
+    --font-500: 1.5rem;
+    --font-600: 2rem;
+    --font-700: 3rem;
+    --font-800: 4rem;
+    --font-900: 4.5rem;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    background-color: hsl(var(--grey-100));
+}
+
+/* utility classes */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    top: 0;
+    left: 0;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+.day-error-message, .month-error-message, .year-error-message {
+    color: hsla(var(--red), 0.75);
+    font-size: var(--font-200);
+    height: 1rem;
+}
+
+.error {
+    border:1px solid hsl(var(--red));
+}
+
+.input-container .error-message {
+    color: hsla(var(--red), 0.75);
+}
+
+.output-label {
+    color: hsl(var(--black));
+    letter-spacing: 0.05rem;
+    font-weight: 700;
+}
+
+.input-number {
+    font-size: var(--font-400);
+    width: 5.5rem;
+    font-weight: 800;
+    padding: 0.75rem;
+    border: 1px solid hsla(var(--grey-500), 0.25);
+    border-radius: 8px;
+}
+
+.input-number.error {
+    border: 1px solid hsl(var(--red));
+}
+
+.input-number:focus {
+    outline-offset: 1px;
+    outline: 2px solid hsl(var(--blue));
+}
+
+.input-number.error:focus {
+    outline: 1px solid hsl(var(--red));
+}
+
+.input-label {
+    text-transform: uppercase;
+    font-size: var(--font-300);
+    color: hsl(var(--grey-500));
+    letter-spacing: 0.05rem;
+    font-weight: 700;
+}
+
+/* custom classes */
+/* input */
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+    width: 90%;
+    max-width: 450px;
+    padding: 2rem 1.5rem 3rem;
+    gap: 1rem;
+    background-color: white;
+    border-radius: 20px;
+    border-bottom-right-radius: 80px;
+}
+
+.input-container-section {
+    width: 100%;
+    height: auto;
+}
+
+.input-container-section form {
+    font-size: var(--font-400);
+    color: hsl(var(--grey-500));
+    font-weight: 600;
+    gap: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.input-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 100%;
+
+}
+
+.day-container, .month-container, .year-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+
+.calculate-btn {
+    position: relative;
+    background-color: hsl(var(--blue));
+    padding: 0 1.9rem;
+    aspect-ratio: 1/1;
+    border: none;
+    border-radius: 50%;
+    background-image: url('./images/icon-arrow.svg');
+    background-size: 40%;
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: 10;
+    cursor: pointer;
+    box-shadow: 0 0 0 10px hsla(var(--blue), 0);
+    transition: box-shadow 0.3s ease-in-out;
+}
+
+.calculate-btn:hover, .calculate-btn:focus {
+    box-shadow: 0 0 0 10px hsla(var(--blue), 0.25);
+}
+
+.button-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.button-container::before {
+    content: '';
+    border:none;
+    width: 100%;
+    height: 2px;
+    background-color: hsla(var(--grey-500), 0.1);
+    position: absolute;
+    top: 50%;
+    left: 0;
+    z-index: 1;
+}
+
+
+/* output */
+.output-container-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+    height: auto;
+}
+
+.days-output-container, .months-output-container, .years-output-container {
+    text-transform: lowercase;
+    font-style: italic;
+    font-size: var(--font-700);
+    font-weight: 800;
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    gap: 0.5rem;
+    line-height: 1;
+}
+
+.years, .months, .days {
+    color: hsl(var(--blue));
+    font-size: var(--font-800);
+}
+
+
+@media (min-width: 768px) {
+    main {
+        width: 60%;
+        max-width: 800px;
+    }
+    .input-container-section, .output-container-section {
+        width: 95%;
+    }
+
+    .input-container-section form {
+        font-size: var(--font-500);
+    }
+
+    .input-container {
+        justify-content: center;
+    }
+
+    .input-number {
+        width: 8rem;
+        height: 3.5rem;
+    }
+
+    .calculate-btn {
+        padding: 0 2rem;
+    }
+}
+
+@media (min-width: 1080px) {
+    main {
+        width: 40%;
+    }
+
+    .input-container {
+        justify-content: flex-start;
+    }
+
+    .button-container {
+        justify-content: flex-end;
+    }
+
+    .calculate-btn {
+        padding: 0 2.5rem;
+    }
+
+    .output-container-section {
+        gap: 1rem;
+        height: auto;
+    }
+
+    .days-output-container, .months-output-container, .years-output-container {
+        font-size: var(--font-900);
+        gap: 1rem;
+    }
+}

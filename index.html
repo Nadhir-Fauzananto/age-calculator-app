@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <link rel="stylesheet" href="styles.css">
+        <meta charset="UTF-8">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+        <title>Age Calculator App</title>
+    </head>
+    <body>
+        <main>
+            <section class="input-container-section" aria-label="Date of birth input form">
+                <form aria-label="Age calculator form" id="age-form">
+                    <div class="input-container">
+                        <div class="day-container">
+                            <label class="input-label" for="day-birth">Day</label>
+                            <input type="number" id="day-birth" class="input-number" placeholder="DD" min="1" max="31" aria-describedby="day-error-message">
+                            <p class="day-error-message" id="day-error-message"></p>
+                        </div>
+                        <div class="month-container">
+                            <label class="input-label" for="month-birth">Month</label>
+                            <input type="number" id="month-birth" class="input-number" placeholder="MM" min="1" max="12" aria-describedby="month-error-message"> 
+                            <p class="month-error-message" id="month-error-message"></p>
+                        </div>
+                        <div class="year-container">
+                            <label class="input-label" for="year-birth">Year</label>
+                            <input type="number" id="year-birth" class="input-number" placeholder="YYYY" min="1900" max="2026" aria-describedby="year-error-message">
+                            <p class="year-error-message" id="year-error-message"></p>
+                        </div>
+                    </div>
+                    <div class="button-container">
+                        <button id="calculate-btn" class="calculate-btn" aria-label="Calculate Age"></button>
+                    </div>
+                </form>
+            </section>
+            <section class="output-container-section" aria-live="polite" aria-label="Age calculation results">
+                <div class="years-output-container">
+                    <p class="years">--</p>
+                    <p class="output-label">Years</p>
+                </div>
+                <div class="months-output-container">
+                    <p class="months">--</p>
+                    <p class="output-label">Months</p>
+                </div>
+                <div class="days-output-container">
+                    <p class="days">--</p>
+                    <p class="output-label">Days</p>
+                </div>
+            </section>
+        </main>
+        <script src="script.js"></script>
+    </body>
+</html>
